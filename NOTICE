@@ -18,12 +18,19 @@ This product includes third-party open-source components.
      twelve palaces, birth-year transformations, major limits, etc.) are
      derived from this upstream project and vendored, with minor edits, into
      calculator/yiqi-core/.
-   许可 / License: MIT (per upstream project README)
+   许可 / License: 上游 README 宣称 MIT；上游 checkout 目前未附可直接核对的 LICENSE，
+   因此本下游版本在公开发布前必须取得明确授权或补齐授权文件。
 
 2. lunar-typescript
    ------------------------------------------------------------
    使用方式 / Usage: npm dependency (calculator/package.json)
    说明 / Description: 农历 / 节气 / 干支换算底层库。
+   许可 / License: MIT
+
+3. astronomy-engine
+   ------------------------------------------------------------
+   使用方式 / Usage: npm dependency (calculator/package.json)
+   说明 / Description: 行星黄经与太阳弧计算，用于西洋星座與人類圖原始計算。
    许可 / License: MIT
 
 ================================================================================
