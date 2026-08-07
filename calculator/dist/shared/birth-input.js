@@ -69,7 +69,7 @@ function normalizeBirthInfo(birthInfo) {
         ? -Math.abs(birthInfo.month)
         : birthInfo.month;
     const solar = lunar_typescript_1.Lunar.fromYmdHms(birthInfo.year, lunarMonth, birthInfo.day, birthInfo.hour, birthInfo.minute, 0).getSolar();
-    return {
+    const normalized = {
         ...birthInfo,
         year: solar.getYear(),
         month: solar.getMonth(),
@@ -79,4 +79,6 @@ function normalizeBirthInfo(birthInfo) {
         isLunar: false,
         isLeapMonth: false
     };
+    delete normalized.isLeapMonth;
+    return normalized;
 }

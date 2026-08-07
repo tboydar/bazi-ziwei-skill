@@ -5,6 +5,19 @@
 
 ---
 
+## 正體中文擴充系統
+
+在 calculator 目錄執行：
+
+    npm test
+    npm run build
+
+若要測試西洋星座與人類圖：
+
+    node dist/run-chart.js --year=1990 --month=6 --day=15 --hour=14 --minute=30 --gender=male --timeZone=-5 --systems=bazi,ziwei,astrology,human-design > extended-chart.json
+
+輸出應包含 `astrology` 與 `humanDesign`。人類圖輸出為原始計算資料，不代表醫療、投資或人生決策建議。
+
 ## 0. 装好之后先跑 Smoke Test（人工，可选）
 
 确认算法层和依赖正常。在仓库根目录：

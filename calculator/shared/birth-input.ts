@@ -106,7 +106,7 @@ export function normalizeBirthInfo(birthInfo: BirthInfo): BirthInfo {
     0
   ).getSolar();
 
-  return {
+  const normalized: BirthInfo = {
     ...birthInfo,
     year: solar.getYear(),
     month: solar.getMonth(),
@@ -116,4 +116,6 @@ export function normalizeBirthInfo(birthInfo: BirthInfo): BirthInfo {
     isLunar: false,
     isLeapMonth: false
   };
+  delete normalized.isLeapMonth;
+  return normalized;
 }
