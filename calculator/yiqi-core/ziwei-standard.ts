@@ -4,6 +4,7 @@ import { BirthInfo, ZiweiChart, ZiweiGongInfo, GanZhi } from './types';
 import { Solar, Lunar } from 'lunar-typescript';
 import { addBenMingSiHua } from './sihua';
 import { calculateDaXian, calculateXuSui } from './daxian';
+import { normalizeBirthInfo } from '../shared/birth-input';
 
 /**
  * 天干数组
@@ -440,6 +441,7 @@ function installKuiYue(yearGan: string): Map<string, number> {
  */
 export function createZiweiChart(birthInfo: BirthInfo): ZiweiChart {
   try {
+    birthInfo = normalizeBirthInfo(birthInfo);
     // 1. 转换为农历
     const solar = Solar.fromYmdHms(
       birthInfo.year,

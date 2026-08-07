@@ -3,6 +3,7 @@
 import { BirthInfo, ChartResult } from './types';
 import { createBaziChart, runBaziTests } from './bazi';
 import { createZiweiChart, runZiweiTests } from './ziwei-standard';
+import { validateBirthInfo as validateSharedBirthInfo } from '../shared/birth-input';
 
 /**
  * 创建完整的排盘（八字 + 紫微斗数）
@@ -29,54 +30,7 @@ export function createChart(birthInfo: BirthInfo): ChartResult {
  * @returns 验证结果
  */
 export function validateBirthInfo(birthInfo: BirthInfo): { valid: boolean; errors: string[] } {
-  const errors: string[] = [];
-  
-  // 验证年份
-  if (birthInfo.year < 1900 || birthInfo.year > 2100) {
-    errors.push('年份应在1900-2100之间');
-  }
-  
-  // 验证月份
-  if (birthInfo.month < 1 || birthInfo.month > 12) {
-    errors.push('月份应在1-12之间');
-  }
-  
-  // 验证日期
-  if (birthInfo.day < 1 || birthInfo.day > 31) {
-    errors.push('日期应在1-31之间');
-  }
-  
-  // 验证时辰
-  if (birthInfo.hour < 0 || birthInfo.hour > 23) {
-    errors.push('小时应在0-23之间');
-  }
-  
-  // 验证分钟
-  if (birthInfo.minute < 0 || birthInfo.minute > 59) {
-    errors.push('分钟应在0-59之间');
-  }
-  
-  // 验证性别
-  if (birthInfo.gender !== 'male' && birthInfo.gender !== 'female') {
-    errors.push('性别必须为男性或女性');
-  }
-  
-  // 简单的闰年和月份天数验证
-  if (birthInfo.month === 2) {
-    const isLeapYear = (birthInfo.year % 4 === 0 && birthInfo.year % 100 !== 0) || (birthInfo.year % 400 === 0);
-    if (birthInfo.day > (isLeapYear ? 29 : 28)) {
-      errors.push('2月份日期超出范围');
-    }
-  } else if ([4, 6, 9, 11].includes(birthInfo.month)) {
-    if (birthInfo.day > 30) {
-      errors.push('该月份只有30天');
-    }
-  }
-  
-  return {
-    valid: errors.length === 0,
-    errors
-  };
+  return validateSharedBirthInfo(birthInfo);
 }
 
 /**

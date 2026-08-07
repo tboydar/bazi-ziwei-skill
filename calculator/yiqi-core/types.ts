@@ -8,8 +8,12 @@ export interface BirthInfo {
   hour: number;
   minute: number;
   isLunar: boolean; // 是否为农历
+  isLeapMonth?: boolean; // 农历闰月
   gender: 'male' | 'female';
   timeZone: number; // 时区偏移，默认为8（北京时间）
+  latitude?: number;
+  longitude?: number;
+  locationName?: string;
 }
 
 // 保存的案例
@@ -149,4 +153,7 @@ export interface ZiweiChart {
 export interface ChartResult {
   bazi: BaziChart;
   ziwei: ZiweiChart;
+  schemaVersion?: string;
+  astrology?: unknown;
+  humanDesign?: unknown;
 }

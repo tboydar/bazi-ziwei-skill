@@ -6,6 +6,7 @@ exports.runZiweiTests = runZiweiTests;
 const lunar_typescript_1 = require("lunar-typescript");
 const sihua_1 = require("./sihua");
 const daxian_1 = require("./daxian");
+const birth_input_1 = require("../shared/birth-input");
 /**
  * 天干数组
  */
@@ -381,6 +382,7 @@ function installKuiYue(yearGan) {
  */
 function createZiweiChart(birthInfo) {
     try {
+        birthInfo = (0, birth_input_1.normalizeBirthInfo)(birthInfo);
         // 1. 转换为农历
         const solar = lunar_typescript_1.Solar.fromYmdHms(birthInfo.year, birthInfo.month, birthInfo.day, birthInfo.hour, birthInfo.minute, 0);
         const lunar = solar.getLunar();

@@ -5,6 +5,7 @@ import { Lunar, Solar } from 'lunar-typescript';
 import { getSiZhuChangSheng } from './zhangsheng';
 import { getSiZhuNaYin } from './nayin';
 import { getAccurateMonthGanZhi } from './jieqi';
+import { normalizeBirthInfo } from '../shared/birth-input';
 
 /**
  * 十神关系映射
@@ -104,6 +105,7 @@ function getAdjustedSolarForZiShi(solar: Solar): Solar {
  */
 export function createBaziChart(birthInfo: BirthInfo): BaziChart {
   try {
+    birthInfo = normalizeBirthInfo(birthInfo);
     // 创建Solar对象（公历日期）
     const solar = Solar.fromYmdHms(
       birthInfo.year, 

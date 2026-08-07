@@ -16,6 +16,10 @@
     "run-chart.ts",
     "dump-text.ts",
     "render.ts",
+    "shared/**/*.ts",
+    "tests/**/*.ts",
+    "astrology/**/*.ts",
+    "human-design/**/*.ts",
     "yiqi-core/**/*.ts",
     "bazi-enrich/**/*.ts"
   ],

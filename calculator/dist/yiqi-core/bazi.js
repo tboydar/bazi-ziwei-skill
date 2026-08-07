@@ -8,6 +8,7 @@ const lunar_typescript_1 = require("lunar-typescript");
 const zhangsheng_1 = require("./zhangsheng");
 const nayin_1 = require("./nayin");
 const jieqi_1 = require("./jieqi");
+const birth_input_1 = require("../shared/birth-input");
 /**
  * 十神关系映射
  */
@@ -97,6 +98,7 @@ function getAdjustedSolarForZiShi(solar) {
  */
 function createBaziChart(birthInfo) {
     try {
+        birthInfo = (0, birth_input_1.normalizeBirthInfo)(birthInfo);
         // 创建Solar对象（公历日期）
         const solar = lunar_typescript_1.Solar.fromYmdHms(birthInfo.year, birthInfo.month, birthInfo.day, birthInfo.hour, birthInfo.minute, 0);
         // 处理晚子时（23:00-24:00），使用第二天的日柱
