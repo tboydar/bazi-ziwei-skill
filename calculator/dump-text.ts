@@ -209,6 +209,40 @@ function dumpBazi(b: any, bi: any): string[] {
   return lines;
 }
 
+function dumpAstrology(a: any): string[] {
+  const sign = a.sun?.sign;
+  return [
+    '',
+    '西洋星座',
+    '│',
+    `├太陽星座 : ${sign?.nameZhTW || '-'}`,
+    `├元素 : ${a.sun?.element || '-'}`,
+    `├模式 : ${a.sun?.modality || '-'}`,
+    `└黃經 : ${a.sun?.longitude?.toFixed?.(4) || '-'}°`
+  ];
+}
+
+function dumpHumanDesign(h: any): string[] {
+  const typeNames: Record<string, string> = {
+    manifestor: '顯示者',
+    generator: '生產者',
+    'manifesting-generator': '顯示生產者',
+    projector: '投射者',
+    reflector: '反映者'
+  };
+  return [
+    '',
+    '人類圖（原始計算資料）',
+    '│',
+    `├類型 : ${typeNames[h.type] || h.type || '-'}`,
+    `├策略 : ${h.strategy || '-'}`,
+    `├內在權威 : ${h.authority || '-'}`,
+    `├人生角色 : ${h.profile?.number || '-'}`,
+    `├定義 : ${h.definition || '-'}`,
+    `└啟動閘門 : ${(h.activeGates || []).join('、') || '-'}`
+  ];
+}
+
 function main() {
   const args = parseArgs();
   if (!args.input) {
@@ -221,6 +255,8 @@ function main() {
   const lines: string[] = [];
   lines.push(...dumpZiwei(chart.ziwei, bi));
   lines.push(...dumpBazi(chart.bazi, bi));
+  if (chart.astrology) lines.push(...dumpAstrology(chart.astrology));
+  if (chart.humanDesign) lines.push(...dumpHumanDesign(chart.humanDesign));
 
   const text = lines.join('\n');
 

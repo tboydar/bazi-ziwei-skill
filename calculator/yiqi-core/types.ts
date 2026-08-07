@@ -150,10 +150,13 @@ export interface ZiweiChart {
 }
 
 // 完整的排盘结果
+import type { WesternZodiacChart } from '../astrology/western-zodiac';
+import type { HumanDesignChart } from '../human-design/calculate';
+
 export interface ChartResult {
   bazi: BaziChart;
   ziwei: ZiweiChart;
   schemaVersion?: string;
-  astrology?: unknown;
-  humanDesign?: unknown;
+  astrology?: WesternZodiacChart;
+  humanDesign?: HumanDesignChart;
 }

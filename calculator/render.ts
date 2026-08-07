@@ -22,6 +22,22 @@ function parseArgs(): Record<string, string> {
   return args;
 }
 
+export function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[character] || character));
+}
+
+function isTrustedGeneratedHtmlKey(key: string): boolean {
+  return key.includes('.mainStarsHtml') ||
+    key.includes('.auxStars') ||
+    key.endsWith('.shenBadge');
+}
+
 const DIZHI = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
 
 function calcVirtualAge(birthYear: number, currentYear: number): number {
@@ -49,6 +65,22 @@ function chartToFlat(chart: any, currentYear?: number): Record<string, any> {
   const now = new Date();
   out['meta.gen_time'] = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
   out['meta.yinyang'] = zw.yinYang || '-';
+
+  if (chart.astrology) {
+    out['astrology.sun.sign'] = chart.astrology.sun?.sign?.nameZhTW || '-';
+    out['astrology.sun.degree'] = chart.astrology.sun?.degreeInSign?.toFixed(4) || '-';
+    out['astrology.sun.element'] = chart.astrology.sun?.element || '-';
+    out['astrology.sun.modality'] = chart.astrology.sun?.modality || '-';
+  }
+
+  if (chart.humanDesign) {
+    out['human_design.type'] = chart.humanDesign.type || '-';
+    out['human_design.strategy'] = chart.humanDesign.strategy || '-';
+    out['human_design.authority'] = chart.humanDesign.authority || '-';
+    out['human_design.profile'] = chart.humanDesign.profile?.number || '-';
+    out['human_design.definition'] = chart.humanDesign.definition || '-';
+    out['human_design.active_gates'] = (chart.humanDesign.activeGates || []).join('、');
+  }
 
   // ============ ZIWEI META ============
   // Yiqi 没明确输出 命主/身主/子年斗君 — 从十二宫推导 / 留空
@@ -310,12 +342,14 @@ function analysisToFlat(analysis: any): Record<string, any> {
   return out;
 }
 
-function renderTemplate(template: string, data: Record<string, any>): string {
+export function renderTemplate(template: string, data: Record<string, any>): string {
   let html = template;
   // 第一轮: 精确替换
   for (const k of Object.keys(data)) {
     const re = new RegExp(`\\{\\{${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\}\\}`, 'g');
-    html = html.replace(re, String(data[k]));
+    const rawValue = String(data[k] ?? '');
+    const value = isTrustedGeneratedHtmlKey(k) ? rawValue : escapeHtml(rawValue);
+    html = html.replace(re, value);
   }
   // 兜底: 剩余未匹配占位符替换为 '-'
   html = html.replace(/\{\{[a-zA-Z0-9_.]+\}\}/g, '-');
@@ -346,4 +380,6 @@ function main() {
   }
 }
 
-main();
+if (require.main === module) {
+  main();
+}

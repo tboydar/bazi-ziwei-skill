@@ -9,19 +9,33 @@ exports.formatChartResult = formatChartResult;
 const bazi_1 = require("./bazi");
 const ziwei_standard_1 = require("./ziwei-standard");
 const birth_input_1 = require("../shared/birth-input");
+const western_zodiac_1 = require("../astrology/western-zodiac");
+const calculate_1 = require("../human-design/calculate");
+const systems_1 = require("../shared/systems");
 /**
  * 创建完整的排盘（八字 + 紫微斗数）
  * @param birthInfo 生辰信息
  * @returns 完整排盘结果
  */
-function createChart(birthInfo) {
+function createChart(birthInfo, options = {}) {
     try {
         const bazi = (0, bazi_1.createBaziChart)(birthInfo);
         const ziwei = (0, ziwei_standard_1.createZiweiChart)(birthInfo);
-        return {
+        const result = {
             bazi,
             ziwei
         };
+        const systems = options.systems || Array.from(systems_1.DEFAULT_SYSTEMS);
+        if (systems.includes('astrology')) {
+            result.astrology = (0, western_zodiac_1.calculateWesternZodiac)(birthInfo);
+        }
+        if (systems.includes('human-design')) {
+            result.humanDesign = (0, calculate_1.calculateHumanDesign)(birthInfo);
+        }
+        if (systems.includes('astrology') || systems.includes('human-design')) {
+            result.schemaVersion = '2.0';
+        }
+        return result;
     }
     catch (error) {
         throw new Error(`排盘计算失败: ${error instanceof Error ? error.message : String(error)}`);

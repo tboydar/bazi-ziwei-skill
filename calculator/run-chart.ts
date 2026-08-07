@@ -9,6 +9,7 @@
 import { createChart } from './yiqi-core/index';
 import { getZhiCangGanFull } from './yiqi-core/bazi';
 import { enrichBazi } from './bazi-enrich/enrich';
+import { parseSystems } from './shared/systems';
 import * as fs from 'fs';
 
 function parseArgs(): Record<string, string> {
@@ -30,21 +31,36 @@ function main() {
       process.exit(1);
     }
   }
-  const gender = args.gender === 'male' || args.gender === 'female' ? args.gender : (args.gender === '男' ? 'male' : 'female');
+  let gender: 'male'|'female';
+  if (args.gender === 'male' || args.gender === '男') {
+    gender = 'male';
+  } else if (args.gender === 'female' || args.gender === '女') {
+    gender = 'female';
+  } else {
+    console.error('Invalid gender: use male/female or 男/女');
+    process.exit(1);
+  }
 
-  const birthInfo = {
+  const birthInfo: any = {
     year: +args.year,
     month: +args.month,
     day: +args.day,
     hour: +args.hour,
     minute: +args.minute,
     isLunar: args.isLunar === 'true',
-    gender: gender as 'male'|'female',
+    gender,
     timeZone: args.timeZone ? +args.timeZone : 8,
   };
+  if (args.isLeapMonth !== undefined) {
+    birthInfo.isLeapMonth = args.isLeapMonth === 'true';
+  }
+  if (args.latitude !== undefined) birthInfo.latitude = +args.latitude;
+  if (args.longitude !== undefined) birthInfo.longitude = +args.longitude;
+
+  const systems = parseSystems(args.systems);
 
   // Step 1: Yiqi 算法层 — 四柱+紫微+大运+流年
-  const chart: any = createChart(birthInfo);
+  const chart: any = createChart(birthInfo, { systems });
 
   // 附加地支藏干 (含十神)
   const dm = chart.bazi.dayMaster;

@@ -33,6 +33,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const index_1 = require("./yiqi-core/index");
 const bazi_1 = require("./yiqi-core/bazi");
 const enrich_1 = require("./bazi-enrich/enrich");
+const systems_1 = require("./shared/systems");
 const fs = __importStar(require("fs"));
 function parseArgs() {
     const args = {};
@@ -53,7 +54,17 @@ function main() {
             process.exit(1);
         }
     }
-    const gender = args.gender === 'male' || args.gender === 'female' ? args.gender : (args.gender === '男' ? 'male' : 'female');
+    let gender;
+    if (args.gender === 'male' || args.gender === '男') {
+        gender = 'male';
+    }
+    else if (args.gender === 'female' || args.gender === '女') {
+        gender = 'female';
+    }
+    else {
+        console.error('Invalid gender: use male/female or 男/女');
+        process.exit(1);
+    }
     const birthInfo = {
         year: +args.year,
         month: +args.month,
@@ -61,11 +72,19 @@ function main() {
         hour: +args.hour,
         minute: +args.minute,
         isLunar: args.isLunar === 'true',
-        gender: gender,
+        gender,
         timeZone: args.timeZone ? +args.timeZone : 8,
     };
+    if (args.isLeapMonth !== undefined) {
+        birthInfo.isLeapMonth = args.isLeapMonth === 'true';
+    }
+    if (args.latitude !== undefined)
+        birthInfo.latitude = +args.latitude;
+    if (args.longitude !== undefined)
+        birthInfo.longitude = +args.longitude;
+    const systems = (0, systems_1.parseSystems)(args.systems);
     // Step 1: Yiqi 算法层 — 四柱+紫微+大运+流年
-    const chart = (0, index_1.createChart)(birthInfo);
+    const chart = (0, index_1.createChart)(birthInfo, { systems });
     // 附加地支藏干 (含十神)
     const dm = chart.bazi.dayMaster;
     const z = chart.bazi.siZhu;

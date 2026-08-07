@@ -43,6 +43,8 @@ exports.GATE_ORDER = [
 exports.GATE_WHEEL_OFFSET = 358.25;
 exports.GATE_WIDTH = 360 / 64;
 exports.LINE_WIDTH = exports.GATE_WIDTH / 6;
+// Rave Mandala gate order only; interpretive descriptions are intentionally
+// excluded from this calculator and must be sourced separately.
 exports.GATE_CENTERS = {
     1: 'g',
     2: 'g',

@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![SKILL.md](https://img.shields.io/badge/SKILL.md-compatible-c1432f.svg)](#-安装)
 
-简体中文 | [English](./README.en.md)
+简体中文 | [正體中文](./README.zh-TW.md) | [English](./README.en.md)
 
 <br>
 
@@ -23,7 +23,7 @@
 
 ## 这是什么
 
-一个遵循 [SKILL.md 开放标准](https://code.claude.com/docs/en/skills) 的命理分析 Skill，可装入 Claude Code / Claude Desktop / Codex / Cursor / Hermes / OpenClaw 等支持该标准的 AI Agent。
+一个遵循 [SKILL.md 开放标准](https://code.claude.com/docs/en/skills) 的命理分析 Skill，可装入 Claude Code / Claude Desktop / Codex / Cursor / Hermes / OpenClaw 等支持该标准的 AI Agent。正體中文版本另外提供西洋星座與人類圖 MVP。
 
 它做三件大模型单独做不好的事：
 
@@ -58,7 +58,7 @@ git clone https://github.com/dzcmemory-web/bazi-ziwei-skill.git
 cd bazi-ziwei-skill/calculator
 npm install
 ```
-> 需要 Node.js >= 18。算法层依赖仅一个：`lunar-typescript`（MIT）。
+> 需要 Node.js >= 18。算法层依赖包含 `lunar-typescript` 与 `astronomy-engine`（均为 MIT）。
 
 ### 3. 注册到你的 Agent
 
@@ -124,6 +124,10 @@ bazi-ziwei-skill/
 │   ├── render.ts                  JSON + 分析 + 模板 → 单文件 HTML
 │   ├── yiqi-core/                 排盘核心算法（vendored from Yiqi, MIT）
 │   └── bazi-enrich/               格局/旺衰/调候/刑冲合害 补层算法
+│   ├── astrology/                 西洋星座 MVP
+│   └── human-design/              人類圖原始計算 MVP
+├── locales/
+│   └── zh-TW.json                 正體中文顯示標籤
 ├── prompts/
 │   ├── bazi-prompt.md             八字独立分析（长文）
 │   ├── ziwei-prompt.md            紫微独立分析（长文）
@@ -162,6 +166,7 @@ bazi-ziwei-skill/
 
 - 排盘核心算法源自 [Yiqi 八字紫微排盘系统](https://github.com/fdxuyq/Yiqi-BaZi-ZiWei)（MIT 协议），详见 [`NOTICE`](./NOTICE)
 - 农历换算依赖 [lunar-typescript](https://github.com/6tail/lunar-typescript)（MIT）
+- 天文計算依賴 [astronomy-engine](https://github.com/cosinekitty/astronomy)（MIT）
 
 ---
 

@@ -34,6 +34,8 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.escapeHtml = escapeHtml;
+exports.renderTemplate = renderTemplate;
 const fs = __importStar(require("fs"));
 function parseArgs() {
     const args = {};
@@ -43,6 +45,20 @@ function parseArgs() {
             args[m[1]] = m[2];
     }
     return args;
+}
+function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[character] || character));
+}
+function isTrustedGeneratedHtmlKey(key) {
+    return key.includes('.mainStarsHtml') ||
+        key.includes('.auxStars') ||
+        key.endsWith('.shenBadge');
 }
 const DIZHI = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 function calcVirtualAge(birthYear, currentYear) {
@@ -69,6 +85,20 @@ function chartToFlat(chart, currentYear) {
     const now = new Date();
     out['meta.gen_time'] = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     out['meta.yinyang'] = zw.yinYang || '-';
+    if (chart.astrology) {
+        out['astrology.sun.sign'] = chart.astrology.sun?.sign?.nameZhTW || '-';
+        out['astrology.sun.degree'] = chart.astrology.sun?.degreeInSign?.toFixed(4) || '-';
+        out['astrology.sun.element'] = chart.astrology.sun?.element || '-';
+        out['astrology.sun.modality'] = chart.astrology.sun?.modality || '-';
+    }
+    if (chart.humanDesign) {
+        out['human_design.type'] = chart.humanDesign.type || '-';
+        out['human_design.strategy'] = chart.humanDesign.strategy || '-';
+        out['human_design.authority'] = chart.humanDesign.authority || '-';
+        out['human_design.profile'] = chart.humanDesign.profile?.number || '-';
+        out['human_design.definition'] = chart.humanDesign.definition || '-';
+        out['human_design.active_gates'] = (chart.humanDesign.activeGates || []).join('、');
+    }
     // ============ ZIWEI META ============
     // Yiqi 没明确输出 命主/身主/子年斗君 — 从十二宫推导 / 留空
     // 简化: 默认根据命宫地支查命主, 身宫地支查身主
@@ -321,7 +351,9 @@ function renderTemplate(template, data) {
     // 第一轮: 精确替换
     for (const k of Object.keys(data)) {
         const re = new RegExp(`\\{\\{${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\}\\}`, 'g');
-        html = html.replace(re, String(data[k]));
+        const rawValue = String(data[k] ?? '');
+        const value = isTrustedGeneratedHtmlKey(k) ? rawValue : escapeHtml(rawValue);
+        html = html.replace(re, value);
     }
     // 兜底: 剩余未匹配占位符替换为 '-'
     html = html.replace(/\{\{[a-zA-Z0-9_.]+\}\}/g, '-');
@@ -348,4 +380,6 @@ function main() {
         process.stdout.write(html);
     }
 }
-main();
+if (require.main === module) {
+    main();
+}

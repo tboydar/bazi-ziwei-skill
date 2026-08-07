@@ -1,0 +1,19 @@
+{
+  "systems.western-astrology": "西洋星座",
+  "systems.human-design": "人類圖",
+  "astrology.sun": "太陽星座",
+  "astrology.element": "元素",
+  "astrology.modality": "模式",
+  "human-design.type": "類型",
+  "human-design.strategy": "策略",
+  "human-design.authority": "內在權威",
+  "human-design.profile": "人生角色",
+  "human-design.definition": "定義",
+  "human-design.active-gates": "啟動閘門",
+  "human-design.note": "僅呈現可重現的原始計算資料，不自動生成命理或健康結論",
+  "human-design.types.manifestor": "顯示者",
+  "human-design.types.generator": "生產者",
+  "human-design.types.manifesting-generator": "顯示生產者",
+  "human-design.types.projector": "投射者",
+  "human-design.types.reflector": "反映者"
+}

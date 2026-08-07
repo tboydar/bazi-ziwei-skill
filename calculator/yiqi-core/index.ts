@@ -4,21 +4,47 @@ import { BirthInfo, ChartResult } from './types';
 import { createBaziChart, runBaziTests } from './bazi';
 import { createZiweiChart, runZiweiTests } from './ziwei-standard';
 import { validateBirthInfo as validateSharedBirthInfo } from '../shared/birth-input';
+import { calculateWesternZodiac } from '../astrology/western-zodiac';
+import { calculateHumanDesign } from '../human-design/calculate';
+import {
+  ChartSystem,
+  DEFAULT_SYSTEMS
+} from '../shared/systems';
+
+export interface ChartOptions {
+  systems?: ChartSystem[];
+}
 
 /**
  * 创建完整的排盘（八字 + 紫微斗数）
  * @param birthInfo 生辰信息
  * @returns 完整排盘结果
  */
-export function createChart(birthInfo: BirthInfo): ChartResult {
+export function createChart(
+  birthInfo: BirthInfo,
+  options: ChartOptions = {}
+): ChartResult {
   try {
     const bazi = createBaziChart(birthInfo);
     const ziwei = createZiweiChart(birthInfo);
-    
-    return {
+
+    const result: ChartResult = {
       bazi,
       ziwei
     };
+    const systems = options.systems || Array.from(DEFAULT_SYSTEMS);
+
+    if (systems.includes('astrology')) {
+      result.astrology = calculateWesternZodiac(birthInfo);
+    }
+    if (systems.includes('human-design')) {
+      result.humanDesign = calculateHumanDesign(birthInfo);
+    }
+    if (systems.includes('astrology') || systems.includes('human-design')) {
+      result.schemaVersion = '2.0';
+    }
+
+    return result;
   } catch (error) {
     throw new Error(`排盘计算失败: ${error instanceof Error ? error.message : String(error)}`);
   }
