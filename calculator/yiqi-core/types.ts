@@ -113,10 +113,10 @@ export interface ZiweiGongInfo {
   mainStars: ZiweiMainStar[];
   auxStars: ZiweiAuxStar[];
   sihua: { star: string; hua: SiHua }[];
-  daXian?: { // 大运信息
+  daXian?: { // 大限信息
     startAge: number;
     endAge: number;
-    isCurrent?: boolean; // 是否为当前大运
+    isCurrent?: boolean; // 是否为当前大限
     daXianGongName?: string; // 大限宫位名（如"大命""大兄"等），基于当前大限起始宫位计算
   };
   liuNian?: number[]; // 流年年龄列表

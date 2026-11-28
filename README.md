@@ -59,6 +59,7 @@ cd bazi-ziwei-skill/calculator
 npm install
 ```
 > 需要 Node.js >= 18。算法层依赖仅一个：`lunar-typescript`（MIT）。
+> 仓库已附带 `dist/` 预编译产物，正常使用无需重新构建；若修改 `.ts` 源码，需运行 `npm run build` 更新。
 
 ### 3. 注册到你的 Agent
 
@@ -122,6 +123,7 @@ bazi-ziwei-skill/
 │   ├── run-chart.ts               排盘入口：生辰 → JSON
 │   ├── dump-text.ts               JSON → 文墨天机风文本盘
 │   ├── render.ts                  JSON + 分析 + 模板 → 单文件 HTML
+│   ├── dist/                      预编译 JS（CLI 实际执行入口）
 │   ├── yiqi-core/                 排盘核心算法（vendored from Yiqi, MIT）
 │   └── bazi-enrich/               格局/旺衰/调候/刑冲合害 补层算法
 ├── prompts/
@@ -133,7 +135,9 @@ bazi-ziwei-skill/
 │   └── report-zonghe-poster.html  综合印证海报模板（占位符）
 └── examples/
     ├── sample-chart.json          合成示例排盘
-    └── sample-chart.txt           合成示例文本盘
+    ├── sample-chart.txt           合成示例文本盘
+    ├── sample-analysis.json       合成示例分析
+    └── sample-report.html         合成示例海报
 ```
 
 ---
@@ -141,7 +145,7 @@ bazi-ziwei-skill/
 ## 🏗️ 工作原理
 
 ```
-生辰 ──> run-chart.ts ──> chart.json ──> dump-text.ts ──> chart.txt
+生辰 ──> run-chart.js ──> chart.json ──> dump-text.js ──> chart.txt
                           (算法层精准排盘)                 (LLM 友好文本)
                                                               │
                                   ┌───────────────────────────┤
@@ -149,7 +153,7 @@ bazi-ziwei-skill/
                            长文提示词                    海报提示词
                           (Markdown 散文)              (严格 JSON 输出)
                                                               │
-                                                       render.ts + 模板
+                                                       render.js + 模板
                                                               ▼
                                                        单文件 HTML 海报
 ```

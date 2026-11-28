@@ -68,12 +68,12 @@ cd calculator
 node dist/run-chart.js --year=YYYY --month=MM --day=DD --hour=HH --minute=MM --gender=male > chart.json
 ```
 
-**注意**：`run-chart.ts` 的 stdout 是纯 JSON，stderr 是 debug 信息。**重定向时只取 stdout**（`> chart.json`），不要 `2>&1`。
+**注意**：`run-chart.js` 的 stdout 是纯 JSON，stderr 是 debug 信息。**重定向时只取 stdout**（`> chart.json`），不要 `2>&1`。
 
 脚本输出 JSON：
 - `bazi`：四柱 / 十神 / 星运 / 自坐 / 纳音 / 藏干 / 大运（含 startAge/endAge/startYear/endYear）
 - `bazi.enrichment`：格局 / 旺衰 / 调候 / 五行旺相 / 五行统计 / 天干关系 / 地支关系 / 整柱判定
-- `ziwei`：十二宫 / 生年四化 / 大限 / 阴阳 / 五行局 / 命主身主
+- `ziwei`：十二宫 / 生年四化 / 大限 / 阴阳 / 五行局
 
 > **关键约束**：纯 LLM 排盘会错排日柱 → 日主 → 格局 → 用神，全链失真。Case B 测试证明 DeepSeek/Gemini 自行排盘均出错。算法层不可绕过。
 
@@ -129,7 +129,7 @@ node dist/dump-text.js --input=chart.json --output=chart.txt
 
 > 自检命令在 `TEST-GUIDE.md` 中由人工按需运行，不在 Agent 的职责范围内。Agent 主动跑会浪费 token + 触发上下文压缩。
 
-依赖检查（仅在用户首次提供生辰、Agent 准备跑 run-chart.ts 报错时）：
+依赖检查（仅在用户首次提供生辰、Agent 准备跑 run-chart.js 报错时）：
 ```bash
 cd <skill-root>/calculator
 ls node_modules >/dev/null 2>&1 || npm install
@@ -161,6 +161,7 @@ ls node_modules >/dev/null 2>&1 || npm install
 │   ├── run-chart.ts                  ← 入口：生辰 → JSON（stdout 纯 JSON / stderr debug）
 │   ├── dump-text.ts                  ← JSON → 文墨天机风文本
 │   ├── render.ts                     ← 渲染脚本：chart.json + analysis.json + 模板 → HTML
+│   ├── dist/                         ← 预编译 JS（CLI 实际执行入口）
 │   ├── package.json                  ← 算法层依赖声明
 │   ├── yiqi-core/                    ← Yiqi 算法（已 vendored 入库，无外部依赖）
 │   └── bazi-enrich/                  ← enrichBazi 补层（格局/旺衰/调候/关系/整柱）
@@ -171,7 +172,11 @@ ls node_modules >/dev/null 2>&1 || npm install
 │   └── zonghe-poster.md              ← ⭐ 综合印证（海报版 JSON 输出）
 ├── templates/
 │   └── report-zonghe-poster.html     ← 综合印证海报模板（占位符）
-└── fixtures/                         ← 7 个验证案例（Case A-G）
+└── examples/
+    ├── sample-chart.json             ← 合成示例排盘
+    ├── sample-chart.txt              ← 合成示例文本盘
+    ├── sample-analysis.json          ← 合成示例分析
+    └── sample-report.html            ← 合成示例海报
 ```
 
 **注**：HTML 渲染目前**仅支持综合印证模式**。如用户选了八字独立 / 紫微独立又问"能不能出 HTML 报告"，告知"目前 HTML 海报仅对综合印证开放，建议选综合印证（含八字+紫微）以拿到海报"。
@@ -186,8 +191,8 @@ ls node_modules >/dev/null 2>&1 || npm install
 1. 信息确认（日期/时辰/性别 ✅）
 2. **决策门**："想要八字分析 / 紫微分析 / 综合印证？"
 3. 用户回 "八字"：
-   - Step 1：跑 `run-chart.ts` 产出 `chart.json`
-   - Step 2：跑 `dump-text.ts` 产出 `chart.txt`
+   - Step 1：跑 `run-chart.js` 产出 `chart.json`
+   - Step 2：跑 `dump-text.js` 产出 `chart.txt`
    - Step 3a：加载 `prompts/bazi-prompt.md` + 喂入 `chart.txt` → 输出八字分析
 4. 提醒"若要紫微 / 综合印证可随时追问"
 

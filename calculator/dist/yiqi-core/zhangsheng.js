@@ -13,7 +13,7 @@ exports.getSiZhuChangSheng = getSiZhuChangSheng;
 exports.getChangShengLevel = getChangShengLevel;
 /**
  * 十二长生映射表
- * 根据天干十二长生表（见附件图片）
+ * 根据传统天干十二长生表
  *
  * 阳干（甲丙戊庚壬）：顺行
  * 阴干（乙丁己辛癸）：逆行

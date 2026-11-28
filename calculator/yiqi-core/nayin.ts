@@ -33,7 +33,7 @@ export type NaYin =
  * 纳音映射表
  * 根据干支组合查找对应的纳音五行
  * 
- * 数据来源：纳音.md
+ * 数据来源：传统六十甲子纳音表
  */
 const NAYIN_MAP: Record<string, NaYin> = {
   // 金系

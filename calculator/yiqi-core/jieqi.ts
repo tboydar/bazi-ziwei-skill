@@ -102,20 +102,20 @@ import type { Tiangan, Dizhi } from './types';
 /**
  * 获取当前时刻应该使用的月柱（基于精确节气时刻）
  * 
- * lunar-javascript默认在节气当日的子时（00:00）就换月柱，
+ * lunar-typescript默认在节气当日的子时（00:00）就换月柱，
  * 但传统命理应该在节气的精确时刻才换月柱。
  * 
  * 例如：某年立秋在公历8月初，那么：
  * - 8月8日 02:28 应该用乙未月（立秋前）
  * - 8月8日 10:00 应该用丙申月（立秋后）
  * 
- * @param solar Solar对象（来自lunar-javascript）
+ * @param solar Solar对象（来自lunar-typescript）
  * @returns 月柱干支
  */
 export function getAccurateMonthGanZhi(solar: any): { gan: Tiangan; zhi: Dizhi } {
   const lunar = solar.getLunar();
   
-  // 获取lunar-javascript给出的月柱（默认在子时换月）
+  // 获取lunar-typescript给出的月柱（默认在子时换月）
   const defaultMonthGZ = lunar.getMonthInGanZhi();
   
   // 获取当前节令（节气）

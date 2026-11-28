@@ -59,6 +59,7 @@ cd bazi-ziwei-skill/calculator
 npm install
 ```
 > Requires Node.js >= 18. Only one runtime dependency: `lunar-typescript` (MIT).
+> Prebuilt `dist/` output is committed, so no build is needed for normal use. If you edit the `.ts` sources, run `npm run build` to refresh it.
 
 ### 3. Register with your agent
 
@@ -122,6 +123,7 @@ bazi-ziwei-skill/
 │   ├── run-chart.ts               charting entry: birth time -> JSON
 │   ├── dump-text.ts               JSON -> text chart
 │   ├── render.ts                  JSON + analysis + template -> single-file HTML
+│   ├── dist/                      prebuilt JS (actual CLI entry points)
 │   ├── yiqi-core/                 charting core (vendored from Yiqi, MIT)
 │   └── bazi-enrich/               structure/strength/climate/clash enrichment
 ├── prompts/
@@ -133,7 +135,9 @@ bazi-ziwei-skill/
 │   └── report-zonghe-poster.html  cross-validation poster template (placeholders)
 └── examples/
     ├── sample-chart.json          synthetic sample chart
-    └── sample-chart.txt           synthetic text chart
+    ├── sample-chart.txt           synthetic text chart
+    ├── sample-analysis.json       synthetic sample analysis
+    └── sample-report.html         synthetic sample poster
 ```
 
 ---
@@ -141,7 +145,7 @@ bazi-ziwei-skill/
 ## 🏗️ How it works
 
 ```
-birth time ──> run-chart.ts ──> chart.json ──> dump-text.ts ──> chart.txt
+birth time ──> run-chart.js ──> chart.json ──> dump-text.js ──> chart.txt
                   (deterministic charting)                       (LLM-friendly text)
                                                                       │
                                   ┌───────────────────────────────────┤
@@ -149,7 +153,7 @@ birth time ──> run-chart.ts ──> chart.json ──> dump-text.ts ──> 
                           long-form prompt                     poster prompt
                           (Markdown prose)                     (strict JSON output)
                                                                       │
-                                                              render.ts + template
+                                                              render.js + template
                                                                       ▼
                                                               single-file HTML poster
 ```

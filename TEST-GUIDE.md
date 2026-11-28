@@ -53,8 +53,8 @@ node -e "const j=require('./smoke.json'); console.log('日柱:', j.bazi.siZhu.da
 
 **期望 Agent 做的事**：
 1. 触发 Skill，进入决策门，问你要哪种分析（你回"八字"）
-2. 跑 `run-chart.ts` → chart.json
-3. 跑 `dump-text.ts` → chart.txt
+2. 跑 `run-chart.js` → chart.json
+3. 跑 `dump-text.js` → chart.txt
 4. 加载 `prompts/bazi-prompt.md`，喂入 chart.txt，输出 Markdown
 
 **验证点**：

@@ -153,7 +153,7 @@ function calculateZiweiPosition(lunarDay, juShu) {
 }
 /**
  * 安紫微星系
- * 口诀：紫微天机逆行旁，隔一阳武天同当，又隔二位廉贞地，空三复见紫微郞
+ * 口诀：紫微天机逆行旁，隔一阳武天同当，又隔二位廉贞地，空三复见紫微郎
  */
 function installZiweiSeries(ziweiPos) {
     const stars = new Map();
@@ -475,10 +475,10 @@ function createZiweiChart(birthInfo) {
         }
         // 11. 添加本命四化（出生年干的四化）
         const gongsWithSiHua = (0, sihua_1.addBenMingSiHua)(gongs, yearGan);
-        // 12. 计算大运信息
+        // 12. 计算大限信息
         const currentAge = (0, daxian_1.calculateXuSui)(birthInfo.year);
         const daXianList = (0, daxian_1.calculateDaXian)(mingGongIndex, yinYang, wuXingJu.number);
-        // 13. 为每个宫位添加大运信息和流年
+        // 13. 为每个宫位添加大限信息和流年
         // 找到当前大限
         const currentDaXian = daXianList.find(dx => currentAge >= dx.startAge && currentAge <= dx.endAge);
         // 计算当前大限对应的完整年份范围（10年）
@@ -546,7 +546,7 @@ function createZiweiChart(birthInfo) {
             }
             if (daXian) {
                 const isCurrent = currentAge >= daXian.startAge && currentAge <= daXian.endAge;
-                // 计算该大运内的流年年龄列表
+                // 计算该大限内的流年年龄列表
                 const liuNianAges = [];
                 for (let age = daXian.startAge; age <= daXian.endAge; age++) {
                     liuNianAges.push(age);

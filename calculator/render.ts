@@ -1,7 +1,7 @@
 // 渲染脚本: 算法 JSON + 分析 JSON + 模板 → 单文件 HTML
 //
 // 用法:
-//   npx tsx render.ts \
+//   node dist/render.js \
 //     --chart=path/to/chart.json \
 //     --analysis=path/to/analysis.json \
 //     --template=../templates/report-zonghe-poster.html \
@@ -59,7 +59,7 @@ function chartToFlat(chart: any, currentYear?: number): Record<string, any> {
   const shenDizhi = DIZHI[zw.shenGongIndex];
   out['ziwei.ming_zhu'] = (MING_ZHU as any)[mingDizhi] || '-';
   out['ziwei.shen_zhu'] = (SHEN_ZHU as any)[shenDizhi] || '-';
-  // 子年斗君: 简化处理, 按生月+生时推算复杂, 暂用身宫前后位作占位
+  // 子年斗君: 算法层暂未输出；模板无数据时以 '-' 占位
   out['ziwei.zi_dou_jun'] = zw.ziDouJun || '-';
   out['ziwei.wuxing_ju'] = zw.wuXingJu?.name || '-';
 
@@ -325,7 +325,7 @@ function renderTemplate(template: string, data: Record<string, any>): string {
 function main() {
   const args = parseArgs();
   if (!args.chart || !args.template) {
-    console.error('Usage: npx tsx render.ts --chart=chart.json [--analysis=analysis.json] --template=path/to/template.html [--output=out.html]');
+    console.error('Usage: node dist/render.js --chart=chart.json [--analysis=analysis.json] --template=path/to/template.html [--output=out.html]');
     process.exit(1);
   }
   const chart = JSON.parse(fs.readFileSync(args.chart, 'utf-8'));

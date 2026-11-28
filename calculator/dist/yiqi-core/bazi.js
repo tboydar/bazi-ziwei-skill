@@ -1,5 +1,5 @@
 "use strict";
-// 八字排盘核心算法（使用lunar-javascript库）
+// 八字排盘核心算法（使用lunar-typescript库）
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getZhiCangGanFull = getZhiCangGanFull;
 exports.createBaziChart = createBaziChart;
@@ -91,7 +91,7 @@ function getAdjustedSolarForZiShi(solar) {
     return solar;
 }
 /**
- * 创建八字排盘（使用lunar-javascript库）
+ * 创建八字排盘（使用lunar-typescript库）
  * @param birthInfo 生辰信息
  * @returns 八字排盘结果
  */
@@ -136,7 +136,7 @@ function createBaziChart(birthInfo) {
             day: getShiShen(dayMaster, siZhu.day.gan),
             hour: getShiShen(dayMaster, siZhu.hour.gan)
         };
-        // 获取大运（使用lunar-javascript库）
+        // 获取大运（使用lunar-typescript库）
         const yun = baZi.getYun(birthInfo.gender === 'male' ? 1 : 0);
         const dayunStart = Math.floor(yun.getStartYear());
         // 获取大运列表（跳过第一个，因为它是起运前的状态）

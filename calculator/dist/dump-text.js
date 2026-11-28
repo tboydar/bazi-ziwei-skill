@@ -1,7 +1,7 @@
 "use strict";
 // 把 run-chart.ts 的 JSON 输出转成文墨天机风格树状文本
 // 用法:
-//   npx tsx dump-text.ts --input=chart.json [--output=chart.txt]
+//   node dist/dump-text.js --input=chart.json [--output=chart.txt]
 //   不指定 --output 则打印到 stdout
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -236,7 +236,7 @@ function dumpBazi(b, bi) {
 function main() {
     const args = parseArgs();
     if (!args.input) {
-        console.error('Usage: npx tsx dump-text.ts --input=chart.json [--output=chart.txt]');
+        console.error('Usage: node dist/dump-text.js --input=chart.json [--output=chart.txt]');
         process.exit(1);
     }
     const chart = JSON.parse(fs.readFileSync(args.input, 'utf-8'));

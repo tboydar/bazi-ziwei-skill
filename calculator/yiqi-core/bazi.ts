@@ -1,4 +1,4 @@
-// 八字排盘核心算法（使用lunar-javascript库）
+// 八字排盘核心算法（使用lunar-typescript库）
 
 import { BirthInfo, BaziChart, SiZhu, Tiangan, DayunDetail, LiuNian, GanZhi } from './types';
 import { Lunar, Solar } from 'lunar-typescript';
@@ -98,7 +98,7 @@ function getAdjustedSolarForZiShi(solar: Solar): Solar {
 }
 
 /**
- * 创建八字排盘（使用lunar-javascript库）
+ * 创建八字排盘（使用lunar-typescript库）
  * @param birthInfo 生辰信息
  * @returns 八字排盘结果
  */
@@ -158,7 +158,7 @@ export function createBaziChart(birthInfo: BirthInfo): BaziChart {
       hour: getShiShen(dayMaster, siZhu.hour.gan) as any
     };
 
-    // 获取大运（使用lunar-javascript库）
+    // 获取大运（使用lunar-typescript库）
     const yun = baZi.getYun(birthInfo.gender === 'male' ? 1 : 0);
     const dayunStart = Math.floor(yun.getStartYear());
     
