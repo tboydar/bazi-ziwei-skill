@@ -19,6 +19,10 @@
 
 </div>
 
+本仓库保留 [dzcmemory-web 的原项目](https://github.com/dzcmemory-web/bazi-ziwei-skill) 与[第三方组件声明](NOTICE)。可先查看[合成命盘](examples/sample-chart.json)和[报告示例](examples/sample-report.html)，无需提供个人资料。
+
+**数据边界**　计算器可在本机排盘。向联网 Agent 输入的出生时间、地点和报告可能会发给模型服务。建议先用合成数据，分享前移除可识别个人的信息。
+
 ---
 
 ## 这是什么
@@ -40,7 +44,7 @@
 - 📜 **两种呈现形态**：Markdown 长文深度版 + 🎴 单文件 HTML 海报版（综合印证专属）
 - 🎴 **水墨风命盘海报**：现代极简 × 中式水墨，含紫微 12 宫盘 + 八字四柱盘 + 六维交叉对账，可截图分享
 - 🔌 **跨 Agent**：一份 SKILL.md，多个主流 Agent 通用
-- 🔒 **隐私优先**：所有排盘在本地完成，无需联网；运行产物默认 gitignore
+- 🔒 **本地计算**：默认排除常见的报告文件名。自定义文件名请在提交前单独检查。
 
 ---
 
@@ -49,7 +53,7 @@
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/dzcmemory-web/bazi-ziwei-skill.git
+git clone https://github.com/tboydar/bazi-ziwei-skill.git
 ```
 
 ### 2. 安装算法层依赖

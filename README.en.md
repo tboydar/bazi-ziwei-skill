@@ -19,6 +19,10 @@ Deterministic charting (not LLM guesswork) · 3 analysis modes · one-click ink-
 
 </div>
 
+This copy preserves the [original project by dzcmemory-web](https://github.com/dzcmemory-web/bazi-ziwei-skill) and its [third-party notices](NOTICE). Inspect the [synthetic chart](examples/sample-chart.json) and [sample report](examples/sample-report.html) without providing personal data.
+
+**Data handling**  The calculator can run locally. A connected agent may send birth details or reports to a model provider. Start with synthetic data and remove identifying details before sharing.
+
 ---
 
 ## What is this
@@ -40,7 +44,7 @@ It does three things an LLM alone does poorly:
 - 📜 **2 output formats**: in-depth Markdown long-form + 🎴 single-file HTML poster (cross-validation only)
 - 🎴 **Ink-style chart poster**: modern minimal × Chinese ink, with the Zi Wei 12-palace chart + BaZi four-pillar chart + six-dimension cross-check, ready to screenshot and share
 - 🔌 **Cross-agent**: one SKILL.md, works across major agents
-- 🔒 **Privacy-first**: all charting runs locally, no network needed; runtime artifacts are gitignored by default
+- 🔒 **Local calculations** — common report filenames are ignored by Git. Check custom filenames before committing.
 
 ---
 
@@ -49,7 +53,7 @@ It does three things an LLM alone does poorly:
 ### 1. Clone
 
 ```bash
-git clone https://github.com/dzcmemory-web/bazi-ziwei-skill.git
+git clone https://github.com/tboydar/bazi-ziwei-skill.git
 ```
 
 ### 2. Install algorithm dependencies
