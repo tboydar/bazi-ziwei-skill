@@ -117,6 +117,12 @@ A synthetic sample is bundled (male, 2000-01-01, not a real person):
 
 ---
 
+## A consistency check with the synthetic fixture
+
+Use the synthetic input in the [test guide](TEST-GUIDE.md), January 1, 2000 at noon with `gender=male`. In the [saved JSON](https://github.com/tboydar/bazi-ziwei-skill/blob/a69652f161a0550ac66cb9ad4b05dce3f205e89c/examples/sample-chart.json), compare `bazi.siZhu` with `ziwei.siZhu` in year, month, day and hour order. Both read 己卯, 丙子, 戊午, 戊午. The `ziwei.gongs` array contains twelve entries. Check the four values against the [text export](examples/sample-chart.txt) as well.
+
+The day and hour happen to be identical here. A bug that copied the day into the hour could pass this check. Add a second synthetic input with distinct day and hour values, documenting calendar and time conventions. This exercise checks consistency of the output only.
+
 ## 📁 Layout
 
 ```

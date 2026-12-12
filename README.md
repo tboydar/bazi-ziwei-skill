@@ -117,6 +117,18 @@ node dist/render.js --chart=chart.json --analysis=analysis.json \
 
 ---
 
+## 用合成样本检查两套输出
+
+[测试指南](TEST-GUIDE.md) 采用虚构输入 `2000-01-01 12:00`、`male`。比较版本时，先打开[固定版本的样本 JSON](https://github.com/tboydar/bazi-ziwei-skill/blob/a69652f161a0550ac66cb9ad4b05dce3f205e89c/examples/sample-chart.json)，按字段核对，再阅读生成的文字。
+
+| 核对项 | 样本中的值 |
+| --- | --- |
+| `bazi.siZhu` 与 `ziwei.siZhu` | 依次核对 `year`、`month`、`day`、`hour`，两边都是己卯、丙子、戊午、戊午 |
+| `ziwei.gongs` | 数组有 12 项 |
+| 文字版 | 在 [sample-chart.txt](examples/sample-chart.txt) 中查找对应的四柱 |
+
+这个样本的日柱与时柱相同。即使误把日柱复制到时柱，单靠这一组输入也发现不了。补充测试时，可选另一组虚构时间，让两柱不同，并记录采用的历法和时间规则。字段一致只能检验输出的一致性，不能证明预测有效。
+
 ## 📁 目录结构
 
 ```
